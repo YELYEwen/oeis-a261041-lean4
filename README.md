@@ -1,6 +1,6 @@
 # Formal Proof of Gus Wiseman's Conjecture on OEIS A261041 (Lean 4)
 
-[![Lean 4 CI](https://github.com/YELYEwen/oeis-a261041-lean4/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/YELYEwen/oeis-a261041-lean4/actions/workflows/lean_action_ci.yml)
+[![Lean 4 CI](https://github.com/YELYEwen/oeis-a261041-lean4/workflows/Lean%204%20CI/badge.svg)](https://github.com/YELYEwen/oeis-a261041-lean4/actions/workflows/lean_action_ci.yml)
 
 A complete, `sorry`-free, axiom-clean **Lean 4 + Mathlib** formalization and proof of **Gus Wiseman's 2019 set-partition conjecture** on [OEIS A261041](https://oeis.org/A261041), together with a stronger **refined block-count theorem**.
 
