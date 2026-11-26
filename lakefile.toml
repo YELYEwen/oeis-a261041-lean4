@@ -1,0 +1,11 @@
+name = "oeis_a261041_lean4"
+version = "0.1.0"
+defaultTargets = ["OeisA261041Proof"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "OeisA261041Proof"
