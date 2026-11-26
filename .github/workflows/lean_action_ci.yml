@@ -1,0 +1,25 @@
+name: Lean 4 CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify-proof:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Lean 4 proof with Mathlib cache
+        uses: leanprover/lean-action@v1
+
+      - name: Verify zero sorry and standard axioms only
+        run: |
+          OUT=$(lake env lean OeisA261041Proof.lean 2>&1)
+          echo "$OUT"
+          echo "$OUT" | grep -q "'OeisA261041.wiseman_conjecture' depends on axioms: \[propext, Classical.choice, Quot.sound\]"
+          echo "$OUT" | grep -q "'OeisA261041.wiseman_conjecture_refined' depends on axioms: \[propext, Classical.choice, Quot.sound\]"
+          ! echo "$OUT" | grep -q "sorryAx"
+          ! echo "$OUT" | grep -q "Lean.trustCompiler"
